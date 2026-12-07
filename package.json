@@ -7,6 +7,7 @@
   },
   "scripts": {
     "images": "node tools/optimize-images.mjs",
-    "pages": "node tools/generate-product-pages.mjs"
+    "pages": "node tools/generate-product-pages.mjs",
+    "versions": "node tools/asset-versions.mjs"
   }
 }

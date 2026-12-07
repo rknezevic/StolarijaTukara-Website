@@ -5,6 +5,7 @@
 import sharp from "sharp";
 import { writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { stampAllPages } from "./asset-versions.mjs";
 
 const SITE = "https://www.stolarija-tukara.hr";
 
@@ -244,12 +245,11 @@ async function render(page) {
 ${JSON.stringify(schema, null, 2)}
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Fontovi se učitavaju asinkrono da ne blokiraju prikaz stranice -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;700&display=swap"></noscript>
+    <!-- Fontovi su na našem serveru i preloadani: spremni su prije prvog prikaza, pa nema bljeskanja -->
+    <link rel="preload" href="/fonts/playfair-display-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/proizvodi.css">
 </head>
@@ -357,3 +357,6 @@ for (const page of PAGES) {
     await writeFile(`${page.slug}.html`, await render(page));
     console.log("✓", `${page.slug}.html`);
 }
+
+// ?v= na CSS/JS poveznicama (vidi tools/asset-versions.mjs)
+stampAllPages();
